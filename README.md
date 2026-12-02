@@ -37,13 +37,23 @@ CellTypist's own knobs (`C`, `alpha`, epochs, the batch size) are not exposed, a
 **There is no live curve, on purpose.** `celltypist.train` is one scikit-learn fit, not a loop: there is no per-step loss to
 report, and rewriting it as an epoch loop would change the algorithm. So the run reports once, after the fit:
 
-- Metrics at step 1: `val/accuracy` and `val/macro_f1` on the 10% validation split, and again as `final/*`. Nothing was
-  chosen on that split (there is no early stopping or epoch selection), so unlike most tools here the scores are a fair
-  estimate on held-out cells.
+- Metrics at step 1: `val/accuracy` and `val/macro_f1` on the 10% validation split, and again as `final/*`. Nothing is
+  chosen on that split (there is no early stopping or epoch selection), but see the first limitation below: for inputs
+  with more than 6,000 genes the gene selection sees the validation cells, so the scores are mildly optimistic.
 - One checkpoint at step 1: the whole model (`model.pkl`, plus `tamarind_sidecar.json` with the species, gene-ID kind,
   label column and cell types). It is registered as the model and carries those scores.
 - Datasets: `train` and `validation`, fingerprinted by cell id.
 - `training_summary.json` with the cell counts, which cell types were left out, and the per-cell-type F1.
+
+## Known limitations (the built-in tool has them too; a faithful port keeps them)
+
+- **Gene selection before the split.** With more than 6,000 genes, the 6,000 most variable are chosen on all labelled cells
+  and only then is the 10% validation split taken, so validation cells influence the feature set and the reported scores are
+  not fully held out. Inputs with 6,000 genes or fewer are not affected.
+- **Multimodal files with the counts in `.raw`.** Antibody-capture and CRISPR features are dropped from the main matrix, but
+  `.raw` keeps them, and when the raw counts are read from `.raw` (normalized `X`, integer counts in `.raw`) those features
+  come back before the library-size normalization and can become model features. Keep the counts in `X` or a layer, or
+  upload a gene-expression-only file.
 
 ## Serving the model
 
