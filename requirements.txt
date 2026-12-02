@@ -1,0 +1,21 @@
+# The tool environment, pinned to what the built-in celltypist image runs (its tamarind/requirements.txt).
+# scikit-learn stays below 1.8: upstream 1.7.1 trains with LogisticRegression(multi_class='ovr'), which 1.8 removes,
+# and a model.pkl is a pickled scikit-learn object, so a model trained by the built-in tool loads only on 1.6.1.
+# pandas stays below 3: anndata 0.11 cannot write pandas 3's Arrow strings.
+# pynndescent stays at 0.6: 0.7 returns a csr_array, and scanpy 1.11's neighbor graph calls getnnz on it,
+# which sparse arrays lack. That path only runs above 4,096 cells.
+anndata==0.11.4
+click==8.5.0
+h5py==3.16.0
+igraph==1.0.0
+leidenalg==0.12.0
+numba==0.68.1
+numpy==2.2.6
+pynndescent==0.6.0
+openpyxl==3.1.5
+pandas==2.2.3
+requests==2.34.2
+scanpy==1.11.4
+scikit-learn==1.6.1
+scipy==1.15.3
+umap-learn==0.5.12
