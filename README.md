@@ -72,11 +72,19 @@ Models trained by this tool only. Annotation with CellTypist's 22 built-in model
 
 Only what the platform forces or tracking needs:
 
-- **Memory is one fixed value: 180Gi** (training and serving). The built-in started at 32Gi and retried at 64, 128 and 256Gi
-  after an out-of-memory failure; a custom tool cannot retry, and the largest size the platform offers is 180Gi. 32Gi is
-  enough for typical files (the measured peak at 97,499 cells was 14.6 GiB), so a small job asks for more than it needs;
-  lower `memory` in `train.py` and `config.json` if your files are small. The built-in's 50Gi disk cannot be set; the
-  custom-tool default applies. Time limit 16 h (the built-in set none, so the platform default applied). CPU only, 4 CPUs.
+- **Memory is one fixed value: 48Gi** (training and serving). The built-in started at 32Gi and retried at 64, 128 and 256Gi
+  after an out-of-memory failure; a custom tool cannot retry. An earlier version of this repo asked for 180Gi, the largest
+  size the platform offers, and on staging that job never scheduled (the CPU node pool offers at most about 64 GiB; measured
+  2026-12-03), so 48Gi is the largest value that fits there. The built-in's 50Gi disk cannot be set; the custom-tool default
+  applies. Time limit 16 h (the built-in set none, so the platform default applied). CPU only, 4 CPUs.
+- **Memory envelope (no retry, so know where it ends).** The built-in measured a 14.6 GiB peak when training on 97,499 cells
+  (a file of 21,858 genes, mini-batch SGD, 4 CPUs) and notes that memory grows with cells x genes, because the file is held
+  with its normalized copy. Scaling that one point as a straight line through zero (14.6 GiB / 97,499 cells, about 157 KiB per
+  cell for a file that wide) puts 48Gi at about 320,000 cells, so **treat roughly 300,000 cells as the limit**. It is an
+  estimate from one measurement: it assumes a similar gene count and sparsity, was measured on the mini-batch path (above
+  50,000 cells), and a wider or denser file reaches 48Gi sooner. A job that runs out of memory is killed and not retried. For
+  a larger input, whoever deploys the tool raises `memory` in `train.py` (both decorators) and `config.json` (the platform
+  allows up to 180Gi) and needs a node pool that can place it.
 - The model is saved as a checkpoint at step 1 and the registered model is that directory (`model.pkl` inside it; the built-in
   registered the single file, and the SDK needs a directory).
 - The training job does **not** label every cell of the uploaded file afterwards, and writes no `results.h5ad`, `cells.csv`,

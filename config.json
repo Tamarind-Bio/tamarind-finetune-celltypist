@@ -2,7 +2,7 @@
   "displayName": "CellTypist Cell Type Classifier (train)",
   "description": "Train a CellTypist cell-type classifier on your own labelled single-cell RNA-seq data (logistic regression, or mini-batch SGD), see its validation accuracy and macro-F1, and use the trained model to label new count matrices (labels, confidence, UMAP; optional majority voting by cluster). CPU only. There is no live training curve: CellTypist fits the model in one step.",
   "gpuType": "None",
-  "memory": "180Gi",
+  "memory": "48Gi",
   "cpu": 4,
   "estTime": "0:15:00",
   "tags": [

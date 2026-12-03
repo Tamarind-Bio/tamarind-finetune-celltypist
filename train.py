@@ -25,8 +25,8 @@ import tm_track
 
 @tm.training_run(
     gpu="None",          # CPU only, as the built-in
-    memory="180Gi",      # the built-in started at 32Gi and retried at 64/128/256Gi; a fixed value must cover a 5 GB upload: the
-                         # largest valid size (see README). 14.6 GiB was the measured peak at 97,499 cells.
+    memory="48Gi",       # the built-in started at 32Gi and retried at 64/128/256Gi; a custom tool cannot retry. 14.6 GiB was the
+                         # built-in's measured peak at 97,499 cells, so 48Gi covers about 300,000 cells (README, Memory envelope).
     cpu=4,
     timeout_hours=16,    # the built-in sets no hard timeout, so the platform default of 16 h applied
     hyperparameters={
@@ -68,7 +68,7 @@ def main():
 
 @tm.predictor(
     gpu="None",
-    memory="180Gi",      # the built-in started at 32Gi and retried up to 256Gi
+    memory="48Gi",       # the built-in started at 32Gi and retried up to 256Gi; same envelope as training (README)
     inputs=[
         {"name": "countsFile", "type": "file", "extension": ["h5ad", "h5", "zip"], "required": True, "displayName": "Count matrix",
          "descr": "Single-cell counts as an .h5ad file, a 10x .h5 file, or a zipped 10x folder. Up to 5 GB. Raw counts work best; data already log-normalized to 10,000 counts per cell is also accepted."},
