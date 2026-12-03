@@ -1,0 +1,46 @@
+{
+  "displayName": "CellTypist Cell Type Classifier (train)",
+  "description": "Train a CellTypist cell-type classifier on your own labelled single-cell RNA-seq data (logistic regression, or mini-batch SGD), see its validation accuracy and macro-F1, and use the trained model to label new count matrices (labels, confidence, UMAP; optional majority voting by cluster). CPU only. There is no live training curve: CellTypist fits the model in one step.",
+  "gpuType": "None",
+  "memory": "48Gi",
+  "cpu": 4,
+  "estTime": "0:15:00",
+  "tags": [
+    "single-cell",
+    "scrna-seq",
+    "cell-type-annotation"
+  ],
+  "inputs": [
+    {
+      "name": "countsFile",
+      "type": "file",
+      "extension": [
+        "h5ad"
+      ],
+      "required": true,
+      "displayName": "Count matrix",
+      "descr": "Single-cell RNA-seq counts as an .h5ad file, with each cell's type in the cell table (obs). Up to 5 GB. Raw counts work best; data already log-normalized to 10,000 counts per cell is also accepted."
+    },
+    {
+      "name": "labelColumn",
+      "type": "text",
+      "required": true,
+      "displayName": "Cell type column",
+      "descr": "Name of the column in the cell table (obs) that holds each cell's type. Cells with no value are left out of training."
+    },
+    {
+      "name": "geneColumn",
+      "type": "text",
+      "required": false,
+      "displayName": "Gene ID column",
+      "descr": "Name of the column in the gene table (var) that holds gene symbols or Ensembl IDs. Leave blank to use the gene names."
+    },
+    {
+      "name": "countsLayer",
+      "type": "text",
+      "required": false,
+      "displayName": "Counts layer",
+      "descr": "Name of the layer that holds raw counts. Leave blank to look in X, then in a layer named counts, then in .raw."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: lint
+        run: uvx ruff check --line-length 120 .
+      - name: validate the custom-tool folder (local, no auth)
+        run: uvx --from tamarind-cli==0.7.1 tamarind --json custom-tools validate .
+      - name: unit and smoke tests (CPU; CellTypist trains from scratch on a generated dataset, nothing is stubbed)
+        run: |
+          uv venv --python 3.11 "$RUNNER_TEMP/venv"
+          uv pip install --python "$RUNNER_TEMP/venv/bin/python" -r requirements.txt pytest \
+            https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz
+          # celltypist without its dependency list, as the image installs it
+          uv pip install --python "$RUNNER_TEMP/venv/bin/python" --no-deps \
+            https://github.com/Teichlab/celltypist/archive/fe357564a6625d3b1732a022fd39f18e55696e80.tar.gz
+          NUMBA_CACHE_DIR="$RUNNER_TEMP/numba" "$RUNNER_TEMP/venv/bin/python" -m pytest tests -q
