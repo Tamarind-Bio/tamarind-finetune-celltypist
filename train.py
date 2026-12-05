@@ -48,6 +48,10 @@ import tm_track
 )
 def main():
     hp = tm.hyperparameters()
+    # No pretrained weights exist: the image bakes none and every model is fitted from scratch (Dockerfile, README
+    # "Weights: none"), so the architecture is recorded instead. A logistic-regression classifier either way: balancing
+    # and large training sets only change the solver to mini-batch SGD.
+    tm.base_model("celltypist-logistic-regression")
     try:
         result = core.train(
             counts_file=os.environ.get("countsFile", ""),

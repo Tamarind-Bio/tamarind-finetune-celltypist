@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install -r /tmp/requirements.txt \
     && pip install --no-deps https://github.com/Teichlab/celltypist/archive/fe357564a6625d3b1732a022fd39f18e55696e80.tar.gz \
-    && pip install https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz \
+    && pip install https://github.com/Tamarind-Bio/tamarind-cli/archive/c8aca7ebf7a488032334caa7f3eb719caeb75183.tar.gz \
     && pip check
 
 # Ensembl gene ID -> symbol tables (Ensembl release 116), built at image build from the pinned GTFs (bake_genes.py), OUTSIDE /app.

@@ -117,7 +117,7 @@ models are not in this image. The build needs the network; the running tool does
 ```bash
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.txt pytest \
-  https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz
+  https://github.com/Tamarind-Bio/tamarind-cli/archive/c8aca7ebf7a488032334caa7f3eb719caeb75183.tar.gz
 uv pip install --python .venv/bin/python --no-deps https://github.com/Teichlab/celltypist/archive/fe357564a6625d3b1732a022fd39f18e55696e80.tar.gz
 .venv/bin/python -m pytest tests -q
 ```
