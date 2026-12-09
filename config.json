@@ -19,14 +19,16 @@
       ],
       "required": true,
       "displayName": "Count matrix",
-      "descr": "Single-cell RNA-seq counts as an .h5ad file, with each cell's type in the cell table (obs). Up to 5 GB. Raw counts work best; data already log-normalized to 10,000 counts per cell is also accepted."
+      "descr": "Single-cell RNA-seq counts as an .h5ad file, with each cell's type in the cell table (obs). Up to 5 GB. Raw counts work best; data already log-normalized to 10,000 counts per cell is also accepted.",
+      "example": "singlecell-pbmc-example.h5ad"
     },
     {
       "name": "labelColumn",
       "type": "text",
       "required": true,
       "displayName": "Cell type column",
-      "descr": "Name of the column in the cell table (obs) that holds each cell's type. Cells with no value are left out of training."
+      "descr": "Name of the column in the cell table (obs) that holds each cell's type. Cells with no value are left out of training.",
+      "example": "cell_type"
     },
     {
       "name": "geneColumn",
